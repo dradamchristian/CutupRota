@@ -298,7 +298,10 @@ function openBookingDialog({ benchId, dateKey, time }) {
   el.bookingMeta.textContent = `${bench?.name || 'Bench'} • ${dateKey} ${time}`;
 
   const durations = getEnabledDurations(state.settings);
-  el.durationSelect.innerHTML = durations.map((d) => `<option value="${d}">${d} min</option>`).join('');
+  const defaultDuration = durations.find((minutes) => minutes >= 30) ?? durations[0];
+  el.durationSelect.innerHTML = durations.map((minutes) => (
+    `<option value="${minutes}"${minutes === defaultDuration ? ' selected' : ''}>${minutes} min</option>`
+  )).join('');
 
   el.bookingForm.reset();
   setBookingFormError('');

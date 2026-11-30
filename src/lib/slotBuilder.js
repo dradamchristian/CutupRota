@@ -9,9 +9,10 @@ function idsMatch(left, right) {
   return String(left) === String(right);
 }
 
+export const BOOKING_DURATIONS = [15, 30, 45, 60, 75, 90, 105, 120];
+
 export function getEnabledDurations(settings) {
-  const preferred = [30, 45, 60, 75, 90, 105, 120];
-  return preferred.filter((minutes) => settings[`allow_${minutes}`] !== false);
+  return BOOKING_DURATIONS.filter((minutes) => settings[`allow_${minutes}`] !== false);
 }
 
 export function normalizeBlockedForDate(blockedPeriods, dateKey, benchId) {

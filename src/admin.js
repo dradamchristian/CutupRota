@@ -10,6 +10,7 @@ import { escapeHtml } from './lib/format.js';
 import { createBenchPayload, normalizeBenches } from './lib/benches.js';
 import { normalizeBlockedPeriod, normalizeBlockedPeriods } from './lib/blockedPeriods.js';
 import { removeById, upsertById } from './lib/stateUpdates.js';
+import { BOOKING_DURATIONS } from './lib/slotBuilder.js';
 
 const el = {
   message: document.getElementById('adminMessage'),
@@ -71,9 +72,7 @@ function renderAll() {
 
 function renderSettings() {
   const s = state.settings;
-  const durationOptions = [30, 45, 60, 75, 90, 105, 120];
-
-  const durationCheckboxes = durationOptions.map((minutes) => {
+  const durationCheckboxes = BOOKING_DURATIONS.filter((minutes) => `allow_${minutes}` in s).map((minutes) => {
     const key = `allow_${minutes}`;
     const checked = s[key] !== false;
     return `<label class="checkbox"><input type="checkbox" name="${key}" ${checked ? 'checked' : ''} />Allow ${minutes} min bookings</label>`;
@@ -252,7 +251,7 @@ el.settingsForm.addEventListener('submit', async (event) => {
     weekends_enabled: data.get('weekends_enabled') === 'on'
   };
 
-  [30, 45, 60, 75, 90, 105, 120].forEach((minutes) => {
+  BOOKING_DURATIONS.forEach((minutes) => {
     const key = `allow_${minutes}`;
     if (key in state.settings) payload[key] = data.get(key) === 'on';
   });
